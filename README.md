@@ -1,5 +1,8 @@
 # Walmart Sales Dataset Analysis - 2024
 
+## Academic Context
+This project was developed as part of the "Data Science Methodology" course (2024).
+
 ## Project Information
 - **Student Name:** Hamza Omran
 - **University ID:** 22011501
