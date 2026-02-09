@@ -1,122 +1,109 @@
-# Walmart Sales Dataset Analysis - 2024
+## Walmart Sales Analysis (2024)
+An exploratory data analysis project examining weekly sales patterns across 45 Walmart stores to understand the impact of economic indicators, seasonal trends, and external factors on retail performance.
 
-## Academic Context
-This project was developed as part of the "Data Science Methodology" course (2024).
+**Context:** Data Science Methodology course project (2024)
 
-## Project Information
-- **Student Name:** Hamza Omran
-- **University ID:** 22011501
-- **Section:** Wednesday, 5th Period
+---
 
 ## Overview
-This project analyzes the Walmart sales dataset containing data from 45 stores. The analysis focuses on exploring sales patterns, identifying outliers, and understanding the relationships between various factors affecting weekly sales.
+
+This project analyzes historical Walmart sales data to investigate how internal store behavior and external economic conditions influence weekly sales performance.
+
+The analysis focuses on identifying high-performing stores, detecting sales variability, evaluating holiday effects, and examining relationships between weekly sales and macroeconomic indicators such as temperature, fuel prices, CPI, and unemployment rates.
+
+The goal is to derive interpretable insights from structured retail data using statistical analysis and visualization rather than predictive modeling.
+
+---
 
 ## Dataset
-- **Source:** walmart-sales-dataset-of-45stores.csv
-- **Features:** Store, Date, Weekly_Sales, Holiday_Flag, Temperature, Fuel_Price, CPI, Unemployment
 
-## Libraries Used
-- pandas
-- seaborn
-- numpy
-- scikit-learn
-- matplotlib
-- datetime
+The dataset contains weekly sales records for **45 Walmart stores** and includes:
 
-## Analysis Workflow
+- Store identifier  
+- Date  
+- Weekly sales  
+- Holiday indicator  
+- Temperature  
+- Fuel price  
+- Consumer Price Index (CPI)  
+- Unemployment rate  
 
-### 1. Data Exploration
-- Loaded and examined dataset structure
-- Converted Date column to datetime format
-- Checked data types and basic statistics
+All records were validated to ensure completeness and consistency prior to analysis.
 
-### 2. Data Quality Assessment
-- **Missing Values:** No null values found in the dataset
-- **Duplicates:** No duplicate records identified
-- **Data Types:** All columns have appropriate data types
+---
 
-### 3. Outlier Detection and Treatment
-- Identified outliers in Weekly_Sales, CPI, and Unemployment using boxplots
-- Applied Interquartile Range (IQR) method for outlier detection
-- Replaced outliers with median values of respective columns
-- Verified removal through updated boxplots
+## Methodology
 
-### 4. Statistical Analysis
-- Generated descriptive statistics for all numeric variables
-- Calculated correlation matrix between quantitative features
-- Analyzed distributions using histograms and boxplots
+The analysis followed a structured exploratory workflow:
+
+- Initial data inspection and type validation  
+- Date conversion and temporal feature handling  
+- Missing value and duplicate verification  
+- Outlier detection using the **Interquartile Range (IQR)** method  
+- Median-based outlier replacement to preserve distribution stability  
+- Descriptive statistical analysis  
+- Correlation and relationship exploration  
+- Temporal aggregation by month, semester, and year  
+
+Visual analysis was used extensively to support statistical findings.
+
+---
+
+## Technical Highlights
+
+Outliers were detected in key numerical variables including weekly sales, CPI, and unemployment.  
+Rather than removing records, outliers were replaced with median values to maintain dataset size while reducing skew.
+
+Correlation analysis was used to identify linear relationships between sales and economic indicators, supported by scatter plots and distribution visualizations.
+
+Temporal analysis was performed to compare monthly, semester-based, and yearly sales trends across multiple years.
+
+---
 
 ## Key Findings
 
-### Question 2(a): Store with Maximum Sales
-- Store 20 has the highest total weekly sales
+Store-level analysis shows that sales performance varies significantly across locations.  
+One store exhibits the highest overall sales volume, while another demonstrates the greatest variability, indicating unstable demand patterns.
 
-### Question 2(b): Store with Maximum Sales Variation
-- Store 14 shows the highest standard deviation in weekly sales, indicating significant sales fluctuation
+Holiday impact on sales is mixed. Certain holidays correspond with increased sales compared to non-holiday averages, while others show neutral or negative effects, suggesting that not all holidays drive consumer spending equally.
 
-### Question 2(c): Holiday Impact Analysis
-- Identified holidays with sales exceeding non-holiday mean
-- Calculated total sales for major holidays:
-  - Super Bowl
-  - Labor Day
-  - Thanksgiving
-  - Christmas
-- Some holidays negatively impact sales while others show positive effects
+Temporal analysis reveals relatively stable sales across semesters, with noticeable shifts between years. One year shows peak performance, while another records comparatively lower total sales.
 
-### Question 2(d): Temporal Sales Analysis
+---
 
-**Monthly Insights:**
-- Most months show sales above 4x10^8
-- Highest sales approach 7x10^8
-- General average around 5.5x10^8
-- Months 1 and 11 show notable deviations
+## Economic Factor Relationships
 
-**Semester Insights:**
-- Overall semester sales are relatively balanced across three years
-- 2010 and 2011: Second semester sales exceeded first semester
-- 2012: First semester sales exceeded second semester
+Sales demonstrate sensitivity to multiple external variables:
 
-**Yearly Insights:**
-- 2011 had the highest annual sales
-- 2012 recorded the lowest annual sales
+- Higher sales volumes are observed within moderate temperature ranges  
+- Fuel price fluctuations show non-linear effects on weekly sales  
+- CPI exhibits an inverse relationship with sales at higher values  
+- Elevated unemployment rates correspond with reduced sales activity  
 
-### Question 2(e): Relationship Analysis
+These relationships highlight the interaction between consumer purchasing power, economic pressure, and retail demand.
 
-**Temperature vs Weekly Sales:**
-- Higher temperatures correlate with increased sales
-- Most sales occur when temperature is between 40-100 degrees
-- Peak sales observed at temperatures between 20-65 degrees
+---
 
-**Fuel Price vs Weekly Sales:**
-- Lower sales when fuel prices are between $3.00-$3.50 and $4.00-$4.25
-- Highest sales occur when fuel prices are between $3.50-$3.75
+## Visual Analysis
 
-**CPI vs Weekly Sales:**
-- Highest sales intensity when CPI is between 120-145
-- Lower CPI generally leads to higher sales (more affordable prices)
-- Lowest sales when CPI is between 180-200
+The project includes:
 
-**Unemployment vs Weekly Sales:**
-- Lowest sales when unemployment is between 9-11%, especially above 10%
-- Highest sales when unemployment is between 8-9%
+- Boxplots for outlier detection and distribution analysis  
+- Histograms for numeric feature distributions  
+- Scatter plots for feature-to-sales relationships  
+- Bar charts for temporal aggregation and comparison  
 
-## Visualizations
-The project includes multiple visualization types:
-- Boxplots for outlier detection and distribution analysis
-- Histograms for frequency distribution
-- Scatter plots for relationship analysis
-- Bar charts for temporal analysis
+All visualizations are designed to support interpretability and trend identification.
 
-## Methodology
-1. Data loading and initial exploration
-2. Data type conversion and validation
-3. Missing value and duplicate checking
-4. Outlier detection using IQR method
-5. Outlier treatment with median replacement
-6. Statistical analysis and correlation study
-7. Visual analysis using various plot types
-8. Temporal pattern analysis
-9. Feature relationship exploration
+---
 
-## Conclusions
-The analysis reveals that Walmart sales are influenced by multiple factors including temperature, fuel prices, CPI, unemployment rates, and seasonal patterns. Store performance varies significantly, with certain stores showing higher sales volumes and others displaying greater variability. Holiday impacts on sales are mixed, with some holidays boosting sales while others show negative effects.
+## Tech Stack
+
+Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, datetime
+
+---
+
+## How to Run
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn
